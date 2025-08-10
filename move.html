@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>คำร้องขอโอนย้ายสาขาวิชาต่างคณะ - มหาวิทยาลัยแม่โจ้</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Sarabun', 'Arial', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(15px);
+            border-radius: 20px;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+            animation: slideUp 0.8s ease-out;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .header {
+            background: linear-gradient(45deg, #2d3748, #4a5568);
+            color: white;
+            padding: 30px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255,255,255,0.1), transparent);
+            transform: rotate(45deg);
+            animation: shimmer 3s infinite;
+        }
+
+        @keyframes shimmer {
+            0% { transform: translateX(-100%) rotate(45deg); }
+            100% { transform: translateX(100%) rotate(45deg); }
+        }
+
+        .header h1 {
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            position: relative;
+            z-index: 1;
+        }
+
+        .header .subtitle {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            position: relative;
+            z-index: 1;
+        }
+
+        .form-content {
+            padding: 40px;
+        }
+
+        .form-section {
+            margin-bottom: 35px;
+            padding: 25px;
+            background: rgba(248, 250, 252, 0.8);
+            border-radius: 15px;
+            border-left: 5px solid #667eea;
+            transition: all 0.3s ease;
+        }
+
+        .form-section:hover {
+            transform: translateX(5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+
+        .section-title {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: #2d3748;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section-icon {
+            width: 24px;
+            height: 24px;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 14px;
+        }
+
+        .form-row {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 20px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .form-group {
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .form-group.half {
+            flex: 0.5;
+            min-width: 150px;
+        }
+
+        label {
+            display: block;
+            font-weight: 600;
+            color: #4a5568;
+            margin-bottom: 8px;
+            font-size: 1rem;
+        }
+
+        input[type="text"], input[type="tel"], input[type="date"], select, textarea {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid #e2e8f0;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            background: rgba(255,255,255,0.9);
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+            transform: scale(1.02);
+        }
+
+        .checkbox-group {
+            display: flex;
+            gap: 20px;
+            margin-top: 10px;
+            flex-wrap: wrap;
+        }
+
+        .checkbox-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            padding: 10px 15px;
+            background: rgba(255,255,255,0.7);
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .checkbox-item:hover {
+            background: rgba(102, 126, 234, 0.1);
+            transform: translateY(-2px);
+        }
+
+        .checkbox-item input[type="checkbox"] {
+            width: auto;
+            margin: 0;
+            transform: scale(1.2);
+        }
+
+        .radio-group {
+            display: flex;
+            gap: 15px;
+            margin-top: 10px;
+            flex-wrap: wrap;
+        }
+
+        .radio-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            padding: 8px 12px;
+            background: rgba(255,255,255,0.7);
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .radio-item:hover {
+            background: rgba(102, 126, 234, 0.1);
+        }
+
+        .radio-item input[type="radio"] {
+            width: auto;
+            margin: 0;
+            transform: scale(1.2);
+        }
+
+        textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        .requirements-box {
+            background: linear-gradient(135deg, #e3f2fd, #f3e5f5);
+            border-radius: 15px;
+            padding: 25px;
+            margin: 25px 0;
+            border-left: 5px solid #2196f3;
+        }
+
+        .requirements-title {
+            font-weight: bold;
+            color: #1976d2;
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+        }
+
+        .requirement-item {
+            padding: 10px 0;
+            border-bottom: 1px solid rgba(0,0,0,0.1);
+        }
+
+        .requirement-item:last-child {
+            border-bottom: none;
+        }
+
+        .approval-section {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .approval-box {
+            background: rgba(255,255,255,0.9);
+            border-radius: 12px;
+            padding: 20px;
+            border: 2px solid #e2e8f0;
+            transition: all 0.3s ease;
+        }
+
+        .approval-box:hover {
+            border-color: #667eea;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .approval-title {
+            font-weight: bold;
+            color: #2d3748;
+            margin-bottom: 15px;
+            font-size: 1rem;
+            text-align: center;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .signature-area {
+            border-top: 1px solid #ccc;
+            margin-top: 40px;
+            padding-top: 20px;
+            text-align: center;
+        }
+
+        .submit-section {
+            text-align: center;
+            padding: 30px;
+            background: linear-gradient(135deg, #f8fafc, #e2e8f0);
+            border-radius: 15px;
+            margin-top: 30px;
+        }
+
+        .submit-btn {
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px rgba(102, 126, 234, 0.4);
+        }
+
+        .submit-btn:active {
+            transform: translateY(-1px);
+        }
+
+        .notes-section {
+            background: rgba(255, 193, 7, 0.1);
+            border-left: 5px solid #ffc107;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 25px;
+        }
+
+        .notes-title {
+            font-weight: bold;
+            color: #856404;
+            margin-bottom: 10px;
+        }
+
+        .note-item {
+            margin-bottom: 8px;
+            color: #6c5700;
+        }
+
+        @media (max-width: 768px) {
+            .form-row {
+                flex-direction: column;
+            }
+            
+            .checkbox-group, .radio-group {
+                flex-direction: column;
+            }
+            
+            .approval-section {
+                grid-template-columns: 1fr;
+            }
+            
+            .header h1 {
+                font-size: 1.8rem;
+            }
+            
+            .form-content {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>คำร้องขอโอนย้ายสาขาวิชาต่างคณะ</h1>
+            <div class="subtitle">มหาวิทยาลัยแม่โจ้</div>
+        </div>
+
+        <div class="form-content">
+            <form id="transferForm">
+                <div class="form-section">
+                    <div class="section-title">
+                        <div class="section-icon">📅</div>
+                        ข้อมูลทั่วไป
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>วันที่ยื่นคำร้อง:</label>
+                            <input type="date" name="submit_date" required>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <div class="section-title">
+                        <div class="section-icon">👤</div>
+                        ข้อมูลส่วนตัว
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group half">
+                            <label>คำนำหน้า:</label>
+                            <div class="radio-group">
+                                <div class="radio-item">
+                                    <input type="radio" name="title" value="นาย" id="mr">
+                                    <label for="mr">นาย</label>
+                                </div>
+                                <div class="radio-item">
+                                    <input type="radio" name="title" value="นาง" id="mrs">
+                                    <label for="mrs">นาง</label>
+                                </div>
+                                <div class="radio-item">
+                                    <input type="radio" name="title" value="นางสาว" id="miss">
+                                    <label for="miss">นางสาว</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>ชื่อ-นามสกุล:</label>
+                            <input type="text" name="full_name" required>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>รหัสนักศึกษา:</label>
+                            <input type="text" name="student_id" required>
+                        </div>
+                        <div class="form-group">
+                            <label>เบอร์โทรศัพท์:</label>
+                            <input type="tel" name="phone" placeholder="08xxxxxxxx" required>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <div class="section-title">
+                        <div class="section-icon">🎓</div>
+                        ข้อมูลการศึกษา
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>หลักสูตร:</label>
+                            <div class="checkbox-group">
+                                <div class="checkbox-item">
+                                    <input type="checkbox" name="curriculum" value="4-5ป" id="curr1">
+                                    <label for="curr1">4-5 ปี</label>
+                                </div>
+                                <div class="checkbox-item">
+                                    <input type="checkbox" name="curriculum" value="4ปเทียบเข้า" id="curr2">
+                                    <label for="curr2">4 ปีเทียบเข้าเรียน (2ปี)</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>ภาค:</label>
+                            <div class="radio-group">
+                                <div class="radio-item">
+                                    <input type="radio" name="department_type" value="ปกติ" id="regular">
+                                    <label for="regular">ภาคปกติ</label>
+                                </div>
+                                <div class="radio-item">
+                                    <input type="radio" name="department_type" value="สมทบ" id="continuing">
+                                    <label for="continuing">ภาคสมทบ</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>สาขาวิชาเดิม:</label>
+                            <input type="text" name="old_major" required>
+                        </div>
+                        <div class="form-group">
+                            <label>คณะเดิม:</label>
+                            <input type="text" name="old_faculty" required>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>สาขาวิชาใหม่ที่ต้องการโอนย้าย:</label>
+                            <input type="text" name="new_major" required>
+                        </div>
+                        <div class="form-group">
+                            <label>คณะใหม่:</label>
+                            <input type="text" name="new_faculty" required>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>เหตุผลในการขอโอนย้าย:</label>
+                            <textarea name="reason" rows="4" required placeholder="กรุณาระบุเหตุผลในการขอโอนย้ายสาขาวิชา..."></textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="requirements-box">
+                    <div class="requirements-title">📋 คุณสมบัติในการขอโอนย้ายสาขาวิชา</div>
+                    
+                    <div class="requirement-item">
+                        <strong>หลักสูตร 4 ปี เทียบเข้าเรียน (2ปี):</strong>
+                        <br>- ได้ศึกษาตามแผนการศึกษาในสาขาวิชาเดิมมาแล้วไม่น้อยกว่า 1 ภาคการศึกษาปกติ
+                        <br>- มีหน่วยกิตสะสมไม่น้อยกว่า 18 หน่วยกิต และมีแต้มระดับคะแนนเฉลี่ยสะสมไม่น้อยกว่า 2.00
+                    </div>
+                    
+                    <div class="requirement-item">
+                        <strong>หลักสูตร 4 ปี:</strong>
+                        <br>- ได้ศึกษาตามแผนการศึกษาในสาขาวิชาเดิมมาแล้วไม่น้อยกว่า 2 ภาคการศึกษาปกติ
+                        <br>- มีหน่วยกิตสะสมไม่น้อยกว่า 30 หน่วยกิต และมีแต้มระดับคะแนนเฉลี่ยสะสมไม่น้อยกว่า 2.00
+                    </div>
+                </div>
+
+                <div class="approval-section">
+                    <div class="approval-box">
+                        <div class="approval-title">ความเห็นอาจารย์ที่ปรึกษา</div>
+                        <textarea name="advisor_comment" rows="3" placeholder="ความเห็นอาจารย์ที่ปรึกษา..."></textarea>
+                        <div class="signature-area">
+                            <div style="margin-bottom: 10px;">(........................................)</div>
+                            <div>อาจารย์ที่ปรึกษา</div>
+                            <div>วันที่: ....../......./ 25......</div>
+                        </div>
+                    </div>
+
+                    <div class="approval-box">
+                        <div class="approval-title">ประธานกรรมการบริหารหลักสูตรเดิม</div>
+                        <textarea name="old_program_comment" rows="3" placeholder="ความเห็นประธานกรรมการบริหารหลักสูตร..."></textarea>
+                        <div class="signature-area">
+                            <div style="margin-bottom: 10px;">(........................................)</div>
+                            <div>ประธานกรรมการบริหารหลักสูตร</div>
+                            <div>วันที่: ....../......./ 25......</div>
+                        </div>
+                    </div>
+
+                    <div class="approval-box">
+                        <div class="approval-title">คณบดีคณะเดิม</div>
+                        <textarea name="old_dean_comment" rows="3" placeholder="ความเห็นคณบดีคณะ..."></textarea>
+                        <div class="radio-group" style="margin: 15px 0;">
+                            <div class="radio-item">
+                                <input type="radio" name="old_dean_approval" value="เห็นชอบ" id="old_agree">
+                                <label for="old_agree">เห็นชอบ</label>
+                            </div>
+                            <div class="radio-item">
+                                <input type="radio" name="old_dean_approval" value="ไม่เห็นชอบ" id="old_disagree">
+                                <label for="old_disagree">ไม่เห็นชอบ</label>
+                            </div>
+                        </div>
+                        <div class="signature-area">
+                            <div style="margin-bottom: 10px;">(........................................)</div>
+                            <div>คณบดีคณะ................................</div>
+                            <div>วันที่: ....../......./ 25......</div>
+                        </div>
+                    </div>
+
+                    <div class="approval-box">
+                        <div class="approval-title">ประธานกรรมการบริหารหลักสูตรใหม่</div>
+                        <textarea name="new_program_comment" rows="3" placeholder="ความเห็นประธานกรรมการบริหารหลักสูตร..."></textarea>
+                        <div class="signature-area">
+                            <div style="margin-bottom: 10px;">(........................................)</div>
+                            <div>ประธานกรรมการบริหารหลักสูตร</div>
+                            <div>วันที่: ....../......./ 25......</div>
+                        </div>
+                    </div>
+
+                    <div class="approval-box">
+                        <div class="approval-title">คณบดีคณะใหม่</div>
+                        <textarea name="new_dean_comment" rows="3" placeholder="ความเห็นคณบดีคณะ..."></textarea>
+                        <div class="radio-group" style="margin: 15px 0;">
+                            <div class="radio-item">
+                                <input type="radio" name="new_dean_approval" value="อนุมัติ" id="new_approve">
+                                <label for="new_approve">อนุมัติ</label>
+                            </div>
+                            <div class="radio-item">
+                                <input type="radio" name="new_dean_approval" value="ไม่อนุมัติ" id="new_reject">
+                                <label for="new_reject">ไม่อนุมัติ</label>
+                            </div>
+                        </div>
+                        <div class="signature-area">
+                            <div style="margin-bottom: 10px;">(........................................)</div>
+                            <div>คณบดีคณะ................................</div>
+                            <div>วันที่: ....../......./ 25......</div>
+                        </div>
+                    </div>
+
+                    <div class="approval-box">
+                        <div class="approval-title">งานเงินรายได้ กองคลัง</div>
+                        <p>ได้รับชำระเงินจำนวน <strong>500 บาท</strong> เป็นที่เรียบร้อยแล้ว</p>
+                        <p>และได้ออกใบเสร็จรับเงินเล่มที่ ................ เลขที่ ................</p>
+                        <div class="signature-area">
+                            <div style="margin-bottom: 10px;">(........................................)</div>
+                            <div>ผู้รับเงิน นักวิชาการเงินและบัญชี</div>
+                            <div>วันที่: ....../......./ 25......</div>
+                        </div>
+                    </div>
+
+                    <div class="approval-box">
+                        <div class="approval-title">ผู้อำนวยการสำนักบริหารและพัฒนาวิชาการ</div>
+                        <textarea name="director_comment" rows="3" placeholder="ความเห็นผู้อำนวยการสำนักบริหารและพัฒนาวิชาการ..."></textarea>
+                        <div class="signature-area">
+                            <div style="margin-bottom: 10px;">(........................................)</div>
+                            <div>ผู้อำนวยการสำนักบริหารและพัฒนาวิชาการ</div>
+                            <div>วันที่: ....../......./ 25......</div>
+                        </div>
+                    </div>
+
+                    <div class="approval-box">
+                        <div class="approval-title">หัวหน้ากลุ่มภารกิจทะเบียนเรียนฯ</div>
+                        <textarea name="registrar_comment" rows="3" placeholder="ความเห็นหัวหน้ากลุ่มภารกิจทะเบียนเรียน ประมวลผลฯ..."></textarea>
+                        <div class="signature-area">
+                            <div style="margin-bottom: 10px;">(........................................)</div>
+                            <div>หัวหน้ากลุ่มภารกิจทะเบียนเรียน ประมวลผลฯ</div>
+                            <div>วันที่: ....../......./ 25......</div>
+                        </div>
+                    </div>
+
+                    <div class="approval-box">
+                        <div class="approval-title">สำหรับเจ้าหน้าที่ดำเนินการ</div>
+                        <div style="padding: 20px; background: rgba(34, 197, 94, 0.1); border-radius: 8px; margin: 15px 0;">
+                            <strong>ดำเนินการย้ายสาขาวิชาเป็นที่เรียบร้อยแล้ว</strong>
+                            <br><br>
+                            <label style="margin-bottom: 8px;">รหัสนักศึกษาใหม่คือ:</label>
+                            <input type="text" name="new_student_id" placeholder="รหัสนักศึกษาใหม่..." style="margin-top: 5px;">
+                        </div>
+                        <div class="signature-area">
+                            <div style="margin-bottom: 10px;">(........................................)</div>
+                            <div>ตำแหน่ง นักวิชาการศึกษา</div>
+                            <div>วันที่: ....../......./ 25......</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="notes-section">
+                    <div class="notes-title">⚠️ หมายเหตุสำคัญ</div>
+                    <div class="note-item">• การโอนย้ายสาขาวิชาทั้งภายในคณะและต่างคณะ จะกระทำได้เพียงครั้งเดียว</div>
+                    <div class="note-item">• การยื่นคำร้องขอโอนย้ายสาขาวิชาที่ได้รับอนุมัติแล้ว จะต้องยื่นที่กลุ่มภารกิจทะเบียนเรียนประมวลผลก่อนเริ่มเปิดภาคเรียนปกติที่ขอโอนย้ายไม่น้อยกว่า 4 สัปดาห์</div>
+                    <div class="note-item">• นักศึกษาที่ขอโอนย้ายสาขาวิชาต่างคณะ จะต้องมีระยะเวลาศึกษาอยู่ในสาขาวิชาที่โอนย้ายเข้า:</div>
+                    <div class="note-item" style="margin-left: 20px;">- หลักสูตร 4 ปี เทียบเข้าเรียน (2ปี): ไม่น้อยกว่า 2 ภาคการศึกษาปกติ</div>
+                    <div class="note-item" style="margin-left: 20px;">- หลักสูตร 4 ปี: ไม่น้อยกว่า 4 ภาคการศึกษาปกติ</div>
+                </div>
+
+                <div class="submit-section">
+                    <button type="submit" class="submit-btn">ยื่นคำร้อง</button>
+                    <p style="margin-top: 15px; color: #666;">กรุณาตรวจสอบข้อมูลให้ครบถ้วนก่อนยื่นคำร้อง</p>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('transferForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('คำร้องของท่านได้ถูกบันทึกเรียบร้อยแล้ว\nกรุณารอการติดต่อจากเจ้าหนาที่');
+        });
+
+        // Add animation to form elements when they come into view
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.form-section').forEach(section => {
+            section.style.opacity = '0';
+            section.style.transform = 'translateY(30px)';
+            section.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(section);
+        });
+
+        // Set today's date as default
+        const today = new Date().toISOString().split('T')[0];
+        document.querySelector('input[name="submit_date"]').value = today;
+
+        // Add interactive hover effects
+        document.querySelectorAll('.form-group input, .form-group select, .form-group textarea').forEach(element => {
+            element.addEventListener('focus', function() {
+                this.parentElement.style.transform = 'scale(1.02)';
+                this.parentElement.style.transition = 'transform 0.2s ease';
+            });
+            
+            element.addEventListener('blur', function() {
+                this.parentElement.style.transform = 'scale(1)';
+            });
+        });
+    </script>
+</body>
+</html>

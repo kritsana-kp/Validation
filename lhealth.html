@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ฟอร์มแบบสอบถามสุขภาพ</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #a7f3d0 0%, #34d399 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 500px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #10b981, #059669);
+            color: white;
+            padding: 25px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        .form-container {
+            padding: 30px;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #374151;
+            font-size: 14px;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e5e7eb;
+            border-radius: 10px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: #10b981;
+            box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.1);
+        }
+
+        .radio-group {
+            display: flex;
+            gap: 20px;
+            margin-top: 8px;
+        }
+
+        .radio-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .radio-item input[type="radio"] {
+            width: auto;
+            margin: 0;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .checkbox-group {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            margin-top: 8px;
+        }
+
+        .checkbox-group input[type="checkbox"] {
+            width: auto;
+            margin: 0;
+            margin-top: 2px;
+        }
+
+        .submit-btn {
+            width: 100%;
+            background: linear-gradient(135deg, #10b981, #059669);
+            color: white;
+            padding: 15px;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(16, 185, 129, 0.3);
+        }
+
+        .error {
+            color: #ef4444;
+            font-size: 12px;
+            margin-top: 5px;
+            display: none;
+        }
+
+        .success {
+            background: #10b981;
+            color: white;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            display: none;
+            text-align: center;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+        }
+
+        .modal-content {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            max-width: 400px;
+            width: 90%;
+        }
+
+        .modal-header {
+            color: #ef4444;
+            font-weight: bold;
+            font-size: 18px;
+            margin-bottom: 15px;
+        }
+
+        .modal-body {
+            margin-bottom: 20px;
+        }
+
+        .modal-body p {
+            margin-bottom: 8px;
+            color: #ef4444;
+            font-size: 14px;
+        }
+
+        .close-btn {
+            width: 100%;
+            background: #6b7280;
+            color: white;
+            padding: 10px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .close-btn:hover {
+            background: #4b5563;
+        }
+
+        .info-box {
+            background: #f0fdf4;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 20px;
+            border: 1px solid #bbf7d0;
+        }
+
+        .info-box h4 {
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: #065f46;
+        }
+
+        .info-box p {
+            color: #047857;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        .disease-detail {
+            margin-top: 15px;
+            display: none;
+        }
+
+        .disease-detail.show {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>ฟอร์มแบบสอบถามสุขภาพ</h1>
+            <h1>(Health Survey)</h1>
+        </div>
+        
+        <div class="form-container">
+            <div id="successMessage" class="success"></div>
+            
+            <div class="form-group">
+                <label for="age">อายุ (number)</label>
+                <input type="number" id="age" min="15" max="60" placeholder="กรอกอายุ (15-60 ปี)">
+                <div id="ageError" class="error"></div>
+            </div>
+
+            <div class="form-group">
+                <label>เพศ (radio)</label>
+                <div class="radio-group">
+                    <div class="radio-item">
+                        <input type="radio" id="male" name="gender" value="male" checked>
+                        <label for="male">ชาย</label>
+                    </div>
+                    <div class="radio-item">
+                        <input type="radio" id="female" name="gender" value="female">
+                        <label for="female">หญิง</label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>น้ำหนักและส่วนสูง (number)</label>
+                <div class="grid-2">
+                    <div>
+                        <input type="number" id="weight" step="0.1" placeholder="น้ำหนัก (kg)">
+                        <div id="weightError" class="error"></div>
+                    </div>
+                    <div>
+                        <input type="number" id="height" step="0.1" placeholder="ส่วนสูง (cm)">
+                        <div id="heightError" class="error"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <div class="checkbox-group">
+                    <input type="checkbox" id="hasDisease" onchange="toggleDiseaseDetail()">
+                    <label for="hasDisease">มีโรคประจำตัว</label>
+                </div>
+                
+                <div id="diseaseDetail" class="disease-detail">
+                    <textarea id="diseaseText" placeholder="กรุณาระบุรายละเอียดโรคประจำตัว" rows="3"></textarea>
+                    <div id="diseaseDetailError" class="error"></div>
+                </div>
+            </div>
+
+            <button type="button" class="submit-btn" onclick="handleSubmit()">ส่งแบบสอบถาม</button>
+            
+            <div class="info-box">
+                <h4>การประมวลผล:</h4>
+                <p>• คำนวณค่า BMI = น้ำหนัก / (ส่วนสูง)²<br/></p>
+            </div>
+        </div>
+    </div>
+
+    <div id="errorModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">ข้อมูลไม่ถูกต้อง</div>
+            <div class="modal-body" id="modalErrorList"></div>
+            <button class="close-btn" onclick="closeModal()">ปิด</button>
+        </div>
+    </div>
+
+    <script>
+        function toggleDiseaseDetail() {
+            const checkbox = document.getElementById('hasDisease');
+            const diseaseDetail = document.getElementById('diseaseDetail');
+            
+            if (checkbox.checked) {
+                diseaseDetail.classList.add('show');
+            } else {
+                diseaseDetail.classList.remove('show');
+                document.getElementById('diseaseText').value = '';
+            }
+        }
+
+        function validateHealthSurvey() {
+            const errors = {};
+            
+            const age = parseInt(document.getElementById('age').value);
+            const weight = parseFloat(document.getElementById('weight').value);
+            const height = parseFloat(document.getElementById('height').value);
+            const hasDisease = document.getElementById('hasDisease').checked;
+            const diseaseText = document.getElementById('diseaseText').value.trim();
+            
+            if (!age || age < 15 || age > 60) {
+                errors.age = 'อายุ ต้องอยู่ระหว่าง 15-60 ปี';
+            }
+            
+            if (!height || height <= 0) {
+                errors.height = 'ส่วนสูงต้องเป็นตัวเลขบวก';
+            }
+            
+            if (!weight || weight <= 0) {
+                errors.weight = 'น้ำหนักต้องเป็นตัวเลขบวก';
+            }
+            
+            if (hasDisease && !diseaseText) {
+                errors.diseaseDetail = 'กรุณาระบุรายละเอียดโรคประจำตัว';
+            }
+            
+            return errors;
+        }
+
+        function showErrors(errors) {
+            document.querySelectorAll('.error').forEach(el => {
+                el.style.display = 'none';
+                el.textContent = '';
+            });
+            
+            Object.entries(errors).forEach(([field, message]) => {
+                const errorElement = document.getElementById(field + 'Error');
+                if (errorElement) {
+                    errorElement.textContent = message;
+                    errorElement.style.display = 'block';
+                }
+            });
+        }
+
+        function showModal(errors) {
+            const modalErrorList = document.getElementById('modalErrorList');
+            modalErrorList.innerHTML = '';
+            
+            Object.entries(errors).forEach(([field, message]) => {
+                const p = document.createElement('p');
+                p.textContent = '• ' + message;
+                modalErrorList.appendChild(p);
+            });
+            
+            document.getElementById('errorModal').style.display = 'block';
+        }
+
+        function closeModal() {
+            document.getElementById('errorModal').style.display = 'none';
+        }
+
+        function showSuccess(message) {
+            const successElement = document.getElementById('successMessage');
+            successElement.textContent = message;
+            successElement.style.display = 'block';
+            
+            setTimeout(() => {
+                successElement.style.display = 'none';
+            }, 5000);
+        }
+
+        function calculateBMI(weight, height) {
+            const heightInM = height / 100;
+            return (weight / (heightInM * heightInM)).toFixed(2);
+        }
+
+        function getBMICategory(bmi) {
+            if (bmi < 18.5) return 'น้ำหนักต่ำ';
+            if (bmi < 25) return 'ปกติ';
+            if (bmi < 30) return 'น้ำหนักเกิน';
+            return 'อ้วน';
+        }
+
+        function handleSubmit() {
+            const validationErrors = validateHealthSurvey();
+            
+            if (Object.keys(validationErrors).length > 0) {
+                showErrors(validationErrors);
+                showModal(validationErrors);
+                return;
+            }
+            
+            document.querySelectorAll('.error').forEach(el => {
+                el.style.display = 'none';
+            });
+            
+            const weight = parseFloat(document.getElementById('weight').value);
+            const height = parseFloat(document.getElementById('height').value);
+            const bmi = calculateBMI(weight, height);
+            const category = getBMICategory(parseFloat(bmi));
+            
+            showSuccess(`แบบสอบถามสำเร็จ! ค่า BMI ของคุณคือ ${bmi} kg/m² (${category})`);
+        }
+
+        window.onclick = function(event) {
+            const modal = document.getElementById('errorModal');
+            if (event.target === modal) {
+                closeModal();
+            }
+        }
+    </script>
+</body>
+</html>
